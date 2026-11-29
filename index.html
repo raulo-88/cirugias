@@ -223,7 +223,6 @@
       <input class="entrada" id="lugarOtro" hidden placeholder="Escribí el lugar" style="margin-top:8px">
       <a id="maps" class="maps" target="_blank" rel="noopener" hidden>📍 Cómo llegar en Google Maps</a>
       <div class="campo"><span>Prepaga</span><div class="pills" id="prepagas"></div></div>
-      <div class="campo"><span>Duración</span><div class="pills" id="duraciones"></div></div>
       <label class="campo"><span>Nota (opcional)</span><input class="entrada" id="nota" autocomplete="off" placeholder="Cirujano, paciente pediátrico…"></label>
       <div class="aviso choque" id="avisoChoque" hidden></div>
       <button class="principal" id="guardar">Guardar en Cirugías</button>
@@ -320,7 +319,7 @@ const DURACIONES = [[30,'30 min'],[60,'1 h'],[90,'1 h 30'],[120,'2 h'],[180,'3 h
 const DURACION = 60;
 /* ================================================================================= */
 
-const VERSION = '2026.11.27';
+const VERSION = '2026.11.28';
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIAS = ['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
 const DIAS_C = ['dom','lun','mar','mié','jue','vie','sáb'];
@@ -525,12 +524,10 @@ let lugarSel = '', duracionSel = DURACION, prepagaSel = '';
 function pintarPills(){
   $('lugares').innerHTML = LUGARES.map(l => '<button class="pill" data-l="'+esc(l.nombre)+'">'+esc(l.corto)+'</button>').join('') + '<button class="pill" data-l="__otro">Otro</button>';
   $('prepagas').innerHTML = '<button class="pill" data-p="">Particular</button>' + PREPAGAS.map(p => '<button class="pill" data-p="'+esc(p.nombre)+'">'+esc(p.nombre)+'</button>').join('');
-  $('duraciones').innerHTML = DURACIONES.map(d => '<button class="pill" data-d="'+d[0]+'">'+d[1]+'</button>').join('');
   marcarPills();
 }
 function marcarPills(){
   document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('activa', b.dataset.l === lugarSel));
-  document.querySelectorAll('[data-d]').forEach(b => b.classList.toggle('activa', +b.dataset.d === duracionSel));
   document.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('activa', b.dataset.p === prepagaSel));
   const l = LUGARES.find(x => x.nombre === lugarSel);
   $('maps').hidden = !l; if (l) $('maps').href = mapsUrl(l);
@@ -538,7 +535,6 @@ function marcarPills(){
 }
 $('lugares').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { lugarSel = lugarSel === b.dataset.l ? '' : b.dataset.l; marcarPills(); } };
 $('prepagas').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { prepagaSel = b.dataset.p; marcarPills(); } };
-$('duraciones').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { duracionSel = +b.dataset.d; marcarPills(); ocultarChoque(); } };
 function formatoMiles(inp){ inp.addEventListener('input', () => { const n = soloNum(inp.value); inp.value = n ? miles(n) : ''; }); }
 formatoMiles($('conjTotal'));
 
