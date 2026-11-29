@@ -149,6 +149,7 @@
   .cobro-box small{color:var(--sub);font-size:12px}
   .borrar-btn{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:0;margin-top:6px;font:600 12px var(--texto);color:var(--sub);cursor:pointer}
   .borrar-btn svg{width:14px;height:14px}
+  .pp{background:var(--acento-suave);color:var(--acento-osc);border-radius:6px;padding:1px 6px;font-weight:700;font-size:12px}
   .grupo-txt{font-size:12px;color:var(--cob);font-weight:700;margin-top:3px}
   .estado-btn{flex:none;border:0;border-radius:999px;padding:8px 12px;font:700 13px var(--texto);cursor:pointer;background:var(--pend-bg);color:var(--pend)}
   .item.cobrado .estado-btn{background:var(--cob-bg);color:var(--cob)}
@@ -221,6 +222,7 @@
       <div class="campo"><span>Lugar</span><div class="pills" id="lugares"></div></div>
       <input class="entrada" id="lugarOtro" hidden placeholder="Escribí el lugar" style="margin-top:8px">
       <a id="maps" class="maps" target="_blank" rel="noopener" hidden>📍 Cómo llegar en Google Maps</a>
+      <div class="campo"><span>Prepaga</span><div class="pills" id="prepagas"></div></div>
       <div class="campo"><span>Duración</span><div class="pills" id="duraciones"></div></div>
       <label class="campo"><span>Nota (opcional)</span><input class="entrada" id="nota" autocomplete="off" placeholder="Cirujano, paciente pediátrico…"></label>
       <div class="aviso choque" id="avisoChoque" hidden></div>
@@ -302,13 +304,23 @@
 const LUGARES = [
   {nombre:'Sanatorio San Sebastián', corto:'San Sebastián', direccion:'Fernando de la Mora, Paraguay', placeId:'ChIJ6bzHQzqvXZQRYZf7xsUyTcI', alias:['sanatorio san sebastian','san sebastian']},
   {nombre:'Centro Oftalmológico', corto:'Centro Oftalmológico', direccion:'Av. Brasilia 1155, Asunción, Paraguay', placeId:'ChIJQwQO38ynXZQRdu0Jt7n3EF8', alias:['centro oftalmologico','oftalmologico center','oftalmologico','brasilia']},
-  {nombre:'Clínica de Ojos Sagrado Corazón', corto:'Sagrado Corazón', direccion:'Julia Miranda Cueto 210, Fernando de la Mora, Paraguay', placeId:'ChIJlYR1Q9aoXZQRIvYQRd9rKqc', alias:['clinica (?:de(?:l)? ojos?|del ojo) sagrado corazon(?: de jesus)?','sagrado corazon(?: de jesus)?','clinica de(?:l)? ojos?','clinica del ojo']}
+  {nombre:'Clínica de Ojos Sagrado Corazón', corto:'Sagrado Corazón', direccion:'Julia Miranda Cueto 210, Fernando de la Mora, Paraguay', placeId:'ChIJlYR1Q9aoXZQRIvYQRd9rKqc', alias:['clinica (?:de(?:l)? ojos?|del ojo) sagrado corazon(?: de jesus)?','sagrado corazon(?: de jesus)?','clinica de(?:l)? ojos?','clinica del ojo']},
+  {nombre:'Sanatorio Internacional', corto:'Internacional', direccion:'Luque, Paraguay', placeId:'ChIJE4hlTsyvXZQRJjXKW0JrPhM', alias:['sanatorio internacional(?: de luque)?','internacional']},
+  {nombre:'Sanatorio Americano', corto:'Americano', direccion:'Av. España 935, Asunción, Paraguay', placeId:'ChIJGfSfmNunXZQRmM2s7V_8R1Q', alias:['sanatorio americano','americano']}
+];
+/* =================== PREPAGAS (para agregar una, copiá un bloque) =================== */
+const PREPAGAS = [
+  {nombre:'SPS', alias:['s\\.?\\s?p\\.?\\s?s\\.?','ese pe ese']},
+  {nombre:'Intermed', alias:['intermed','inter med']},
+  {nombre:'Santa Clara', alias:['santa clara']},
+  {nombre:'Migone', alias:['migone','mignone']},
+  {nombre:'Reyva', alias:['reyva','reiva','reyba','reiba']}
 ];
 const DURACIONES = [[30,'30 min'],[60,'1 h'],[90,'1 h 30'],[120,'2 h'],[180,'3 h']];
 const DURACION = 60;
 /* ================================================================================= */
 
-const VERSION = '2026.10.19-b';
+const VERSION = '2026.11.27';
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIAS = ['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
 const DIAS_C = ['dom','lun','mar','mié','jue','vie','sáb'];
@@ -361,13 +373,13 @@ const DEMO = (() => {
   const db = [
     {id:'d0',titulo:'Trabeculectomía (ejemplo)',fecha:f(m-1,24),hora:'08:00',lugar:'Centro Oftalmológico, Av. Brasilia 1155, Asunción, Paraguay',cobrado:false,monto:0},
     {id:'d1',titulo:'Facoemulsificación (ejemplo)',fecha:f(m,8),hora:'08:00',lugar:'Centro Oftalmológico, Av. Brasilia 1155, Asunción, Paraguay',cobrado:true,fechaCobro:f(m,10),monto:700000},
-    {id:'d2',titulo:'Vitrectomía (ejemplo)',fecha:f(m,12),hora:'07:30',lugar:'Clínica de Ojos Sagrado Corazón, Fernando de la Mora, Paraguay',cobrado:false,monto:0},
+    {id:'d2',titulo:'Vitrectomía (ejemplo)',fecha:f(m,12),hora:'07:30',lugar:'Clínica de Ojos Sagrado Corazón, Fernando de la Mora, Paraguay',cobrado:false,monto:0,prepaga:'SPS'},
     {id:'d3',titulo:'Colecistectomía (ejemplo)',fecha:f(m,18),hora:'09:00',lugar:'Sanatorio San Sebastián, Fernando de la Mora, Paraguay',cobrado:false,monto:0},
     {id:'d4',titulo:'Estrabismo (ejemplo)',fecha:f(m,22),hora:'07:00',lugar:'Sanatorio San Sebastián, Fernando de la Mora, Paraguay',cobrado:false,monto:0}
   ];
   const fer = {[a+'-09-29']:'Victoria de Boquerón',[a+'-12-08']:'Virgen de Caacupé',[a+'-12-25']:'Navidad',[(a+1)+'-01-01']:'Año Nuevo',[a+'-08-15']:'Fundación de Asunción'};
   let n = 10;
-  const copia = e => Object.assign({monto:0,fechaCobro:'',grupo:'',montoGrupo:0,grupoN:0}, e);
+  const copia = e => Object.assign({prepaga:'',monto:0,fechaCobro:'',grupo:'',montoGrupo:0,grupoN:0}, e);
   const hoyIso = iso(new Date());
   const acciones = {
     ping: () => ({calendario:'CIRUGÍAS', feriados:true}),
@@ -378,7 +390,7 @@ const DEMO = (() => {
       const ini = d.hora, finM = (+d.hora.slice(0,2))*60 + (+d.hora.slice(3)) + (+d.duracion||60);
       const choques = db.filter(e => e.fecha === d.fecha && e.hora && (() => { const s=(+e.hora.slice(0,2))*60+(+e.hora.slice(3)); const ss=(+ini.slice(0,2))*60+(+ini.slice(3)); return s < finM && s+60 > ss; })());
       if (choques.length && !d.forzar) return {conflicto: choques.map(copia)};
-      const e = {id:'d'+(n++),titulo:d.cirugia,fecha:d.fecha,hora:d.hora,lugar:d.ubicacion||d.lugar||'',cobrado:false,monto:0};
+      const e = {id:'d'+(n++),titulo:d.cirugia,fecha:d.fecha,hora:d.hora,lugar:d.ubicacion||d.lugar||'',cobrado:false,monto:0,prepaga:d.prepaga||''};
       db.push(e); return {creado: copia(e)};
     },
     cobrado: d => { const e = db.find(x => x.id === d.id); Object.assign(e,{cobrado:d.cobrado,fechaCobro:d.cobrado?hoyIso:'',monto:d.cobrado?(+d.monto||0):0,grupo:'',montoGrupo:0,grupoN:0}); return copia(e); },
@@ -453,6 +465,16 @@ function interpretar(original){
   else if (diaSem !== null) { f = new Date(hoy); let delta = (diaSem - hoy.getDay() + 7) % 7; if (delta === 0) delta = 7; f.setDate(f.getDate() + delta); }
   if (f) r.fecha = iso(f);
 
+  m = buscar(/\b(?:es\s+)?(?:particular|sin seguro|sin prepaga)\b/);
+  if (m) { r.prepaga = '__part'; marcar(m); }
+  else {
+    fuera2: for (const pp of PREPAGAS) {
+      for (const a of pp.alias) {
+        m = buscar(new RegExp('\\b(?:(?:por|con)\\s+)?(?:(?:la\\s+)?(?:prepaga|seguro)\\s+(?:de\\s+)?)?(?:' + a + ')(?=\\s|$|[,.;])'));
+        if (m) { r.prepaga = pp.nombre; marcar(m); break fuera2; }
+      }
+    }
+  }
   fuera: for (const l of LUGARES) {
     for (const a of l.alias) {
       m = buscar(new RegExp('\\b(?:en\\s+(?:el|la)\\s+)?(?:' + a + ')\\b'));
@@ -476,6 +498,7 @@ function aplicar(){
   if (r.hora) $('hora').value = r.hora;
   if (r.nota) $('nota').value = r.nota;
   if (r.lugar) { lugarSel = r.lugar; marcarPills(); }
+  if (r.prepaga) { prepagaSel = r.prepaga === '__part' ? '' : r.prepaga; marcarPills(); }
   ocultarChoque();
 }
 
@@ -498,20 +521,23 @@ function revisarFeriado(){
 }
 
 /* =================== Lugar, duración, honorario =================== */
-let lugarSel = '', duracionSel = DURACION;
+let lugarSel = '', duracionSel = DURACION, prepagaSel = '';
 function pintarPills(){
   $('lugares').innerHTML = LUGARES.map(l => '<button class="pill" data-l="'+esc(l.nombre)+'">'+esc(l.corto)+'</button>').join('') + '<button class="pill" data-l="__otro">Otro</button>';
+  $('prepagas').innerHTML = '<button class="pill" data-p="">Particular</button>' + PREPAGAS.map(p => '<button class="pill" data-p="'+esc(p.nombre)+'">'+esc(p.nombre)+'</button>').join('');
   $('duraciones').innerHTML = DURACIONES.map(d => '<button class="pill" data-d="'+d[0]+'">'+d[1]+'</button>').join('');
   marcarPills();
 }
 function marcarPills(){
   document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('activa', b.dataset.l === lugarSel));
   document.querySelectorAll('[data-d]').forEach(b => b.classList.toggle('activa', +b.dataset.d === duracionSel));
+  document.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('activa', b.dataset.p === prepagaSel));
   const l = LUGARES.find(x => x.nombre === lugarSel);
   $('maps').hidden = !l; if (l) $('maps').href = mapsUrl(l);
   $('lugarOtro').hidden = lugarSel !== '__otro';
 }
 $('lugares').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { lugarSel = lugarSel === b.dataset.l ? '' : b.dataset.l; marcarPills(); } };
+$('prepagas').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { prepagaSel = b.dataset.p; marcarPills(); } };
 $('duraciones').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { duracionSel = +b.dataset.d; marcarPills(); ocultarChoque(); } };
 function formatoMiles(inp){ inp.addEventListener('input', () => { const n = soloNum(inp.value); inp.value = n ? miles(n) : ''; }); }
 formatoMiles($('conjTotal'));
@@ -563,7 +589,7 @@ async function guardar(){
     cirugia: $('cirugia').value.trim(), fecha: $('fecha').value, hora: $('hora').value, duracion: duracionSel,
     lugar: otro ? $('lugarOtro').value.trim() : lugarSel,
     ubicacion: l ? l.nombre + ', ' + l.direccion : (otro ? $('lugarOtro').value.trim() : ''),
-    maps: l ? mapsUrl(l) : '', nota: $('nota').value.trim(), forzar
+    maps: l ? mapsUrl(l) : '', prepaga: prepagaSel, nota: $('nota').value.trim(), forzar
   };
   if (!d.cirugia || !d.fecha || !d.hora) { toast('Falta la cirugía, la fecha o la hora', true); return; }
   const b = $('guardar'); b.disabled = true; b.textContent = 'Guardando…';
@@ -584,7 +610,7 @@ async function guardar(){
 }
 function limpiar(){
   ['texto','cirugia','fecha','hora','nota','lugarOtro'].forEach(id => $(id).value = '');
-  lugarSel = ''; duracionSel = DURACION; marcarPills(); $('avisoFer').hidden = true; ocultarChoque();
+  lugarSel = ''; duracionSel = DURACION; prepagaSel = ''; marcarPills(); $('avisoFer').hidden = true; ocultarChoque();
   $('estado').textContent = 'Tocá y decí la cirugía';
 }
 $('guardar').onclick = guardar;
@@ -651,7 +677,7 @@ function itemHTML(e){
     : '<button class="estado-btn" data-accion="estado">' + (e.cobrado ? '✓ Cobrado' : 'Pendiente') + '</button>';
   return '<div class="item' + (e.cobrado ? ' cobrado' : '') + '" data-id="' + esc(e.id) + '">' +
     '<div class="dia"><b>' + f.getDate() + '</b><small>' + (e.fecha.slice(0,7) === iso(vistaMes).slice(0,7) ? DIAS_C[f.getDay()] : MESES[f.getMonth()].slice(0,3)) + '</small></div>' +
-    '<div class="info"><div class="t">' + esc(e.titulo) + '</div><div class="s">' + (e.hora ? e.hora + ' · ' : '') + lugarTxt + '</div>' + extra +
+    '<div class="info"><div class="t">' + esc(e.titulo) + '</div><div class="s">' + (e.hora ? e.hora + ' · ' : '') + lugarTxt + (e.prepaga ? ' · <span class="pp">' + esc(e.prepaga) + '</span>' : '') + '</div>' + extra +
       (modoConjunto ? '' : '<div><button class="borrar-btn" data-accion="borrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Eliminar</button></div>') + '</div>' +
     derecha + '</div>';
 }
