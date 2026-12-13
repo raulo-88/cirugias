@@ -163,12 +163,50 @@
   .barra-conjunto .ok{background:#3FD08A;color:#0B3B24}
   .barra-conjunto .x{background:rgba(255,255,255,.15);color:#fff}
 
+  /* Mover cirugía */
+  .acciones-item{display:flex;gap:16px;flex-wrap:wrap}
+  .mover-box{display:grid;gap:8px;flex:1 1 100%;min-width:0;background:var(--acento-suave);border-radius:12px;padding:12px}
+  .mover-box p{margin:0;color:var(--acento-osc);font-weight:700;font-size:14px}
+  .mover-box .dos input{width:100%;border:1.5px solid var(--acento);border-radius:10px;padding:10px;font:600 15px var(--texto);background:var(--sup);color:var(--tinta);min-height:46px}
+  .mover-box .fila{display:flex;gap:8px}
+  .mover-box .fila button{flex:1;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:14px;cursor:pointer}
+  .mover-box .si{background:var(--acento);color:#fff}
+  .mover-box .si.alerta{background:var(--pend)}
+  .mover-box .no{background:var(--sup);color:var(--tinta)}
+  .mover-box .msg{font-size:13px;font-weight:600;color:var(--pend)}
+  .mover-box .msg ul{margin:4px 0 0;padding-left:18px}
+
+  /* Estadísticas */
+  .kpis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .kpi{border-radius:14px;padding:14px;display:grid;gap:4px;background:var(--sup);box-shadow:0 6px 24px rgba(20,48,61,.08)}
+  .kpi b{font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums;line-height:1.1;overflow-wrap:anywhere}
+  .kpi span{font-size:13px;font-weight:700;color:var(--sub)}
+  .kpi.ancho{grid-column:1 / -1;background:linear-gradient(135deg,#0A7F86,#2E6BE6);color:#fff}
+  .kpi.ancho span{color:rgba(255,255,255,.9)}
+  .kpi.ancho small{font-size:13px;font-weight:600;opacity:.9}
+  .tipos{display:grid;gap:12px;margin-top:12px}
+  .tipo .cab{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+  .tipo .cab span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tipo .cab span:last-child{flex:none;font-variant-numeric:tabular-nums}
+  .tipo .barra{height:8px;border-radius:999px;background:var(--fondo);margin-top:6px;overflow:hidden}
+  .tipo .barra i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0A7F86,#2E6BE6)}
+  .tipo small{display:block;margin-top:4px;color:var(--sub);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+  .evol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;margin-top:14px;height:150px}
+  .evol .col{display:grid;grid-template-rows:auto 1fr auto;height:100%;text-align:center;gap:4px;cursor:pointer;border:0;background:none;padding:0;font-family:inherit;color:inherit}
+  .evol .col b{font-size:13px;font-variant-numeric:tabular-nums}
+  .evol .col .pista-barra{display:flex;align-items:flex-end;justify-content:center}
+  .evol .col .pista-barra i{display:block;width:70%;max-width:34px;border-radius:8px 8px 4px 4px;background:var(--acento-suave);min-height:4px}
+  .evol .col.actual .pista-barra i{background:linear-gradient(180deg,#2E6BE6,#0A7F86)}
+  .evol .col small{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase}
+  .evol-gs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px;text-align:center;font-size:11px;font-weight:700;color:var(--cob);font-variant-numeric:tabular-nums}
+  .nota-est{font-size:12px;color:var(--sub);margin:10px 0 0}
+
   /* Ajustes */
   .ayuda{font-size:14px;color:var(--sub);margin:6px 0 0}
   .ok-conexion{background:var(--cob-bg);color:var(--cob);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;margin-top:12px}
 
   nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5}
-  nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-block:8px}
+  nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-block:8px}
   .tab{border:0;background:transparent;border-radius:14px;padding:10px;display:grid;justify-items:center;gap:2px;font:700 13px var(--texto);color:var(--sub);cursor:pointer}
   .tab svg{width:24px;height:24px}
   .tab.activo{background:var(--acento-suave);color:var(--acento-osc)}
@@ -253,6 +291,29 @@
     <div class="lista" id="lista" style="margin-top:0"></div>
   </div>
 
+  <!-- ============ ESTADÍSTICAS ============ -->
+  <div class="contenido" id="vStats" hidden>
+    <section class="tarjeta">
+      <div class="mes"><button id="sPrev" aria-label="Mes anterior">‹</button><strong id="sMesTxt"></strong><button id="sNext" aria-label="Mes siguiente">›</button></div>
+    </section>
+    <div class="kpis">
+      <div class="kpi"><b id="sN">–</b><span>Cirugías</span></div>
+      <div class="kpi"><b id="sPend">–</b><span>Pendientes de cobro</span></div>
+      <div class="kpi ancho"><span>Honorarios cobrados</span><b id="sGs">–</b><small id="sProm"></small></div>
+    </div>
+    <section class="tarjeta">
+      <h2>Por tipo de cirugía</h2>
+      <div class="tipos" id="sTipos"></div>
+    </section>
+    <section class="tarjeta">
+      <h2>Últimos 6 meses</h2>
+      <div class="evol" id="sEvol"></div>
+      <div class="evol-gs" id="sEvolGs"></div>
+      <p class="nota-est">Barras: cantidad de cirugías. Abajo: honorarios cobrados en millones de Gs. Tocá un mes para verlo.</p>
+    </section>
+    <p class="nota-est" style="margin:0">Los honorarios se cuentan en el mes de la cirugía. En un pago conjunto, el total se reparte en partes iguales entre sus cirugías.</p>
+  </div>
+
   <!-- ============ AJUSTES ============ -->
   <div class="contenido" id="vAjustes" hidden>
     <section class="tarjeta">
@@ -294,6 +355,9 @@
   <button class="tab" data-t="vMes">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg>Mes
   </button>
+  <button class="tab" data-t="vStats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estadísticas
+  </button>
 </div></nav>
 
 <div id="toast"></div>
@@ -319,7 +383,7 @@ const DURACIONES = [[30,'30 min'],[60,'1 h'],[90,'1 h 30'],[120,'2 h'],[180,'3 h
 const DURACION = 60;
 /* ================================================================================= */
 
-const VERSION = '2026.11.28';
+const VERSION = '2026.12.13';
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIAS = ['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
 const DIAS_C = ['dom','lun','mar','mié','jue','vie','sáb'];
@@ -369,12 +433,18 @@ async function api(accion, datos){
 const DEMO = (() => {
   const hoy = new Date(), a = hoy.getFullYear(), m = hoy.getMonth();
   const f = (mm, d) => { const x = new Date(a, mm, d); return iso(x); };
+  const SS = 'Sanatorio San Sebastián, Fernando de la Mora, Paraguay';
   const db = [
-    {id:'d0',titulo:'Trabeculectomía (ejemplo)',fecha:f(m-1,24),hora:'08:00',lugar:'Centro Oftalmológico, Av. Brasilia 1155, Asunción, Paraguay',cobrado:false,monto:0},
-    {id:'d1',titulo:'Facoemulsificación (ejemplo)',fecha:f(m,8),hora:'08:00',lugar:'Centro Oftalmológico, Av. Brasilia 1155, Asunción, Paraguay',cobrado:true,fechaCobro:f(m,10),monto:700000},
-    {id:'d2',titulo:'Vitrectomía (ejemplo)',fecha:f(m,12),hora:'07:30',lugar:'Clínica de Ojos Sagrado Corazón, Fernando de la Mora, Paraguay',cobrado:false,monto:0,prepaga:'SPS'},
-    {id:'d3',titulo:'Colecistectomía (ejemplo)',fecha:f(m,18),hora:'09:00',lugar:'Sanatorio San Sebastián, Fernando de la Mora, Paraguay',cobrado:false,monto:0},
-    {id:'d4',titulo:'Estrabismo (ejemplo)',fecha:f(m,22),hora:'07:00',lugar:'Sanatorio San Sebastián, Fernando de la Mora, Paraguay',cobrado:false,monto:0}
+    {id:'d0',titulo:'Blefaroplastia (ejemplo)',fecha:f(m-1,24),hora:'08:00',lugar:SS,cobrado:false,monto:0},
+    {id:'d1',titulo:'Mastopexia (ejemplo)',fecha:f(m,8),hora:'08:00',lugar:SS,cobrado:true,fechaCobro:f(m,10),monto:1500000},
+    {id:'d2',titulo:'Blefaroplastia (ejemplo)',fecha:f(m,12),hora:'07:30',lugar:SS,cobrado:true,fechaCobro:f(m,12),monto:900000},
+    {id:'d3',titulo:'Lipoescultura (ejemplo)',fecha:f(m,18),hora:'09:00',lugar:SS,cobrado:false,monto:0},
+    {id:'d4',titulo:'Blefaroplastia (ejemplo)',fecha:f(m,22),hora:'07:00',lugar:SS,cobrado:false,monto:0},
+    {id:'d5',titulo:'Mastopexia (ejemplo)',fecha:f(m-1,6),hora:'08:00',lugar:SS,cobrado:true,fechaCobro:f(m-1,9),monto:1600000},
+    {id:'d6',titulo:'Lipo (ejemplo)',fecha:f(m-1,15),hora:'09:00',lugar:SS,cobrado:true,fechaCobro:f(m-1,20),monto:1500000},
+    {id:'d7',titulo:'Mommy Makeover (ejemplo)',fecha:f(m-2,8),hora:'14:00',lugar:SS,cobrado:true,fechaCobro:f(m-2,19),grupo:'Gx',montoGrupo:4500000,grupoN:2},
+    {id:'d8',titulo:'Mastopexia (ejemplo)',fecha:f(m-2,12),hora:'09:00',lugar:SS,cobrado:true,fechaCobro:f(m-2,19),grupo:'Gx',montoGrupo:4500000,grupoN:2},
+    {id:'d9',titulo:'Blefaroplastia (ejemplo)',fecha:f(m-3,20),hora:'08:00',lugar:SS,cobrado:true,fechaCobro:f(m-3,22),monto:900000}
   ];
   const fer = {[a+'-09-29']:'Victoria de Boquerón',[a+'-12-08']:'Virgen de Caacupé',[a+'-12-25']:'Navidad',[(a+1)+'-01-01']:'Año Nuevo',[a+'-08-15']:'Fundación de Asunción'};
   let n = 10;
@@ -395,6 +465,7 @@ const DEMO = (() => {
     cobrado: d => { const e = db.find(x => x.id === d.id); Object.assign(e,{cobrado:d.cobrado,fechaCobro:d.cobrado?hoyIso:'',monto:d.cobrado?(+d.monto||0):0,grupo:'',montoGrupo:0,grupoN:0}); return copia(e); },
     cobroConjunto: d => { const g = 'G'+Date.now(); return d.ids.map(id => { const e = db.find(x => x.id === id); Object.assign(e,{cobrado:true,fechaCobro:hoyIso,grupo:g,montoGrupo:+d.total||0,grupoN:d.ids.length}); return copia(e); }); },
     monto: d => { const e = db.find(x => x.id === d.id); e.monto = +d.monto||0; return copia(e); },
+    mover: d => { const e = db.find(x => x.id === d.id); e.fecha = d.fecha; e.hora = d.hora; return copia(e); },
     eliminar: d => { const i = db.findIndex(x => x.id === d.id); if (i >= 0) db.splice(i, 1); return true; }
   };
   return { llamar: (acc, d) => new Promise((ok, ko) => setTimeout(() => { try { ok(acciones[acc](d)); } catch(e){ ko(e); } }, 250)) };
@@ -762,6 +833,7 @@ async function alClick(e){
     inp.addEventListener('keydown', k => { if (k.key === 'Enter') ok(); });
     inp.addEventListener('click', ev2 => ev2.stopPropagation());
   }
+  if (acc.dataset.accion === 'mover') { abrirMover(item, ev); return; }
   if (acc.dataset.accion === 'borrar') {
     if (item.querySelector('.confirma')) return;
     const caja = document.createElement('div'); caja.className = 'confirma';
@@ -794,6 +866,103 @@ async function alClick(e){
 $('lista').addEventListener('click', alClick);
 $('listaAtr').addEventListener('click', alClick);
 
+/* =================== Cambiar fecha u hora =================== */
+/* Mueve el evento en Google Calendar con la acción "mover" del conector (se conserva todo lo demás: notas, cobro, duración). */
+async function moverCirugia(ev, fecha, hora, forzarMov){
+  if (!forzarMov) {
+    const min = h => (+h.slice(0,2))*60 + (+h.slice(3));
+    const choques = (await api('mes', {anio: +fecha.slice(0,4), mes: +fecha.slice(5,7)})).filter(x => x.id !== ev.id && x.fecha === fecha && x.hora && Math.abs(min(x.hora) - min(hora)) < 60);
+    if (choques.length) return {conflicto: choques.map(x => x.hora + ' · ' + x.titulo)};
+  }
+  let movida;
+  try { movida = await api('mover', {id: ev.id, fecha, hora}); }
+  catch (e) { throw new Error(/accion|acción|desconocid|unknown/i.test(String(e && e.message)) ? 'Tu conector todavía no sabe mover cirugías. Falta agregarle la acción "mover".' : ((e && e.message) || 'No se pudo mover la cirugía')); }
+  return {movida: movida && movida.fecha ? movida : Object.assign({}, ev, {fecha, hora})};
+}
+function abrirMover(item, ev){
+  if (item.querySelector('.mover-box')) return;
+  const box = document.createElement('div'); box.className = 'mover-box';
+  box.innerHTML = '<p>Nueva fecha y hora de ' + esc(ev.titulo) + '</p>' +
+    '<div class="dos"><input type="date" value="' + esc(ev.fecha) + '" aria-label="Nueva fecha"><input type="time" value="' + esc(ev.hora || '') + '" aria-label="Nueva hora"></div>' +
+    '<div class="msg" hidden></div>' +
+    '<div class="fila"><button class="no">Cancelar</button><button class="si">Mover</button></div>';
+  item.appendChild(box); item.classList.add('cobrando');
+  const [inF, inH] = box.querySelectorAll('input'), msg = box.querySelector('.msg'), si = box.querySelector('.si');
+  let forzarMov = false;
+  const reset = () => { forzarMov = false; msg.hidden = true; si.classList.remove('alerta'); si.textContent = 'Mover'; };
+  [inF, inH].forEach(i => { i.addEventListener('click', e => e.stopPropagation()); i.addEventListener('change', reset); });
+  box.querySelector('.no').onclick = e => { e.stopPropagation(); box.remove(); item.classList.remove('cobrando'); };
+  si.onclick = async e => {
+    e.stopPropagation();
+    const fecha = inF.value, hora = inH.value;
+    if (!fecha || !hora) { toast('Elegí la fecha y la hora', true); return; }
+    if (fecha === ev.fecha && hora === ev.hora) { toast('Es la misma fecha y hora', true); return; }
+    si.disabled = true; si.textContent = 'Moviendo…';
+    try {
+      const r = await moverCirugia(ev, fecha, hora, forzarMov);
+      if (r.conflicto) {
+        forzarMov = true; msg.hidden = false;
+        msg.innerHTML = '⚠️ Ya tenés algo en ese horario:<ul>' + r.conflicto.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>';
+        si.classList.add('alerta'); si.textContent = 'Mover igual'; si.disabled = false; return;
+      }
+      const viejoMes = ev.fecha.slice(0,7), nuevoMes = fecha.slice(0,7);
+      cirugiasMes = cirugiasMes.filter(x => x.id !== ev.id); atrasadas = atrasadas.filter(x => x.id !== ev.id);
+      if (nuevoMes === iso(vistaMes).slice(0,7)) { cirugiasMes.push(r.movida); cirugiasMes.sort((x,y) => (x.fecha + x.hora).localeCompare(y.fecha + y.hora)); }
+      try { localStorage.removeItem('cirugias-mes-' + viejoMes); localStorage.removeItem('cirugias-mes-' + nuevoMes); } catch(err){}
+      pintarMes(); guardarMesActual();
+      toast('Movida ✓ ' + ev.titulo + ' · ' + fechaCorta(fecha) + ' ' + hora);
+      if (viejoMes !== iso(vistaMes).slice(0,7) || nuevoMes !== iso(vistaMes).slice(0,7)) cargarMes();
+    } catch(err) { msg.hidden = false; msg.textContent = (err && err.message) || "No se pudo mover la cirugía"; si.disabled = false; si.textContent = forzarMov ? 'Mover igual' : 'Mover'; }
+  };
+}
+
+/* =================== Estadísticas =================== */
+let vistaStats = new Date(); vistaStats.setDate(1);
+let pedidoStats = 0;
+const honorarioDe = e => !e.cobrado ? 0 : (e.grupo ? (e.montoGrupo || 0) / (e.grupoN || 1) : (e.monto || 0));
+const tipoDe = t => { const s = String(t || '').replace(/\s*\(ejemplo\)\s*$/i, '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : 'Sin nombre'; };
+const millones = n => n ? (Math.round(n / 1e5) / 10).toString().replace('.', ',') : '0';
+async function datosMesStats(a, m, fresco){
+  const k = 'mes-' + a + '-' + pad(m);
+  const g = demo() ? null : cacheLeer(k);
+  if (g && !fresco) return g.mes;
+  try { return (await traerPanel(a, m)).mes; }
+  catch(e) { if (g) return g.mes; throw e; }
+}
+function resumenMes(lista){
+  const n = lista.length, cob = lista.filter(e => e.cobrado), gs = lista.reduce((s, e) => s + honorarioDe(e), 0);
+  return { n, pend: n - cob.length, gs, prom: cob.length ? gs / cob.length : 0, cob: cob.length };
+}
+async function cargarStats(){
+  const a = vistaStats.getFullYear(), m = vistaStats.getMonth() + 1, yo = ++pedidoStats;
+  $('sMesTxt').textContent = MESES[m - 1] + ' ' + a;
+  ['sN','sPend','sGs'].forEach(id => $(id).textContent = '…'); $('sProm').textContent = '';
+  $('sTipos').innerHTML = '<div class="vacio-lista">Cargando…</div>';
+  // Mes elegido
+  let lista;
+  try { lista = await datosMesStats(a, m, true); }
+  catch(e) { if (yo === pedidoStats) $('sTipos').innerHTML = '<div class="vacio-lista">' + esc(e.message) + '</div>'; return; }
+  if (yo !== pedidoStats) return;
+  const r = resumenMes(lista);
+  $('sN').textContent = r.n; $('sPend').textContent = r.pend; $('sGs').textContent = gs(r.gs);
+  $('sProm').textContent = r.cob ? 'Promedio por cirugía cobrada: ' + gs(r.prom) : 'Todavía no hay cobros registrados este mes';
+  const tipos = {};
+  lista.forEach(e => { const t = tipoDe(e.titulo), k = sinTildes(t.toLowerCase()); (tipos[k] = tipos[k] || {t, n: 0, gs: 0, pend: 0}); tipos[k].n++; tipos[k].gs += honorarioDe(e); if (!e.cobrado) tipos[k].pend++; });
+  const filas = Object.values(tipos).sort((x, y) => y.n - x.n || y.gs - x.gs), max = Math.max(1, ...filas.map(x => x.n));
+  $('sTipos').innerHTML = filas.length ? filas.map(x => '<div class="tipo"><div class="cab"><span>' + esc(x.t) + '</span><span>' + x.n + '</span></div><div class="barra"><i style="width:' + Math.round(x.n / max * 100) + '%"></i></div><small>' + (x.gs ? gs(x.gs) + ' cobrados' : 'Sin cobros') + (x.pend ? ' · ' + x.pend + ' pendiente' + (x.pend > 1 ? 's' : '') : '') + '</small></div>').join('') : '<div class="vacio-lista">Sin cirugías este mes</div>';
+  // Últimos 6 meses (terminando en el mes elegido)
+  const meses = [];
+  for (let i = 5; i >= 0; i--) { const d = new Date(a, m - 1 - i, 1); meses.push({a: d.getFullYear(), m: d.getMonth() + 1}); }
+  const res = await Promise.all(meses.map((x, i) => (i === 5 ? Promise.resolve(lista) : datosMesStats(x.a, x.m)).then(resumenMes).catch(() => null)));
+  if (yo !== pedidoStats) return;
+  const maxN = Math.max(1, ...res.map(x => x ? x.n : 0));
+  $('sEvol').innerHTML = meses.map((x, i) => { const v = res[i]; return '<button class="col' + (i === 5 ? ' actual' : '') + '" data-a="' + x.a + '" data-m="' + x.m + '"><b>' + (v ? v.n : '–') + '</b><span class="pista-barra"><i style="height:' + (v ? Math.max(4, Math.round(v.n / maxN * 100)) : 4) + '%"></i></span><small>' + MESES[x.m - 1].slice(0,3) + '</small></button>'; }).join('');
+  $('sEvolGs').innerHTML = res.map(v => '<span>' + (v ? millones(v.gs) : '–') + '</span>').join('');
+}
+$('sEvol').addEventListener('click', e => { const b = e.target.closest('.col'); if (!b) return; vistaStats = new Date(+b.dataset.a, +b.dataset.m - 1, 1); cargarStats(); });
+$('sPrev').onclick = () => { vistaStats.setMonth(vistaStats.getMonth() - 1); cargarStats(); };
+$('sNext').onclick = () => { vistaStats.setMonth(vistaStats.getMonth() + 1); cargarStats(); };
+
 /* Pago conjunto */
 function actualizarBarra(){
   $('barraConjunto').hidden = !modoConjunto;
@@ -824,10 +993,11 @@ $('next').onclick = () => { vistaMes.setMonth(vistaMes.getMonth() + 1); cargarMe
 
 /* =================== Navegación y ajustes =================== */
 function mostrar(v){
-  ['vNueva','vMes','vAjustes'].forEach(x => $(x).hidden = x !== v);
+  ['vNueva','vMes','vStats','vAjustes'].forEach(x => $(x).hidden = x !== v);
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('activo', b.dataset.t === v));
   if (v !== 'vMes') { modoConjunto = false; seleccion.clear(); $('barraConjunto').hidden = true; document.body.style.paddingBottom = ''; }
   if (v === 'vMes') cargarMes();
+  if (v === 'vStats') cargarStats();
   if (v === 'vAjustes') prepararAjustes();
   window.scrollTo(0, 0);
 }
