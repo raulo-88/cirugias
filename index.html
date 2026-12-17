@@ -383,7 +383,7 @@ const DURACIONES = [[30,'30 min'],[60,'1 h'],[90,'1 h 30'],[120,'2 h'],[180,'3 h
 const DURACION = 60;
 /* ================================================================================= */
 
-const VERSION = '2026.12.13';
+const VERSION = '2026.12.15';
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIAS = ['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
 const DIAS_C = ['dom','lun','mar','mié','jue','vie','sáb'];
@@ -745,7 +745,7 @@ function itemHTML(e){
   return '<div class="item' + (e.cobrado ? ' cobrado' : '') + '" data-id="' + esc(e.id) + '">' +
     '<div class="dia"><b>' + f.getDate() + '</b><small>' + (e.fecha.slice(0,7) === iso(vistaMes).slice(0,7) ? DIAS_C[f.getDay()] : MESES[f.getMonth()].slice(0,3)) + '</small></div>' +
     '<div class="info"><div class="t">' + esc(e.titulo) + '</div><div class="s">' + (e.hora ? e.hora + ' · ' : '') + lugarTxt + (e.prepaga ? ' · <span class="pp">' + esc(e.prepaga) + '</span>' : '') + '</div>' + extra +
-      (modoConjunto ? '' : '<div><button class="borrar-btn" data-accion="borrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Eliminar</button></div>') + '</div>' +
+      (modoConjunto ? '' : '<div class="acciones-item"><button class="borrar-btn" data-accion="mover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M10 15h6M13 12l3 3-3 3"/></svg>Cambiar fecha u hora</button><button class="borrar-btn" data-accion="borrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Eliminar</button></div>') + '</div>' +
     derecha + '</div>';
 }
 
